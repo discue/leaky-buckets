@@ -3,6 +3,9 @@ on:
     tags:
       - 'v*' 
 
+concurrency:
+  group: release-please
+  cancel-in-progress: true
 name: release
 
 jobs:
@@ -23,7 +26,10 @@ jobs:
         run: |
           ./changes_for_release_notes.sh > ./${RELEASE_NAME}.md
 
-      - name: Release
+      - concurrency:
+  group: release-please
+  cancel-in-progress: true
+name: release
         uses: softprops/action-gh-release@v1
         with:
           body_path: ./${{ env.RELEASE_NAME }}.md
