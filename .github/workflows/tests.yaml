@@ -1,7 +1,14 @@
 name: tests
 
-on: [push, pull_request]
-
+on:
+  push:
+    branches:
+      - main
+      - "release/**"
+      - "release-*"
+  pull_request:
+    branches:
+      - main
 env:
   CI: true
 
